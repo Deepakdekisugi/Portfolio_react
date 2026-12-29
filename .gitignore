@@ -7,6 +7,10 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
+/tmp
+debug.log
 
 # production
 /build

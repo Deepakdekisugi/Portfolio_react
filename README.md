@@ -1,92 +1,40 @@
-# Deepak Kumar · Engineer's Control Room
+# Deepak Kumar · Software Engineer
 
-> A motion-rich portfolio for a Software Engineer and Java Backend Developer building reliable systems, distributed services, and useful AI-powered products.
+![Deepak Kumar at his laptop](public/social.jpg)
 
-<p>
-  <a href="https://github.com/Deepakdekisugi/Portfolio_react"><img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=121212" alt="React 18"></a>
-  <a href="https://styled-components.com/"><img src="https://img.shields.io/badge/Styled--Components-5.3-DB7093?logo=styled-components&logoColor=white" alt="Styled Components"></a>
-  <a href="https://www.framer.com/motion/"><img src="https://img.shields.io/badge/Framer%20Motion-Animations-FF0055?logo=framer&logoColor=white" alt="Framer Motion"></a>
-</p>
+A portfolio for a Java backend engineer in Bangalore, India. The homepage leads into three illustrated case studies and a filterable index of 11 projects. It includes an experience timeline, six illustrated hackathon wins, five certification topics, an interactive skills section, a résumé download and direct contact links.
 
-## About
+## Local development
 
-This portfolio presents Deepak's work through an **Engineer's Control Room** concept:
+Use Node.js 22.12 or later and npm.
 
-- **Home** — launch console with mission status and career trajectory
-- **About** — personal mission log, telemetry, architecture, and timeline
-- **Projects** — archive of backend, AI, and frontend work
-- **Skills** — systems lab and technology matrix
-
-The interface combines dark editorial surfaces, coral/teal/yellow accents, glitch typography, tactile cards, animated backgrounds, and responsive layouts.
-
-## Profile
-
-**Software Engineer · Java Backend Developer**<br>
-2.9 years of experience · Bangalore, India
-
-**Focus:** Java · Spring Boot · Microservices · REST APIs · Kafka · Redis · Databases · AWS · AI integration
-
-**Connect:** [Email](mailto:kumardeepakcse22@gmail.com) · [LinkedIn](https://www.linkedin.com/in/deepak-kumar4/) · [GitHub](https://github.com/Deepakdekisugi)
-
-## Selected work
-
-| Project | Focus | Stack |
-| --- | --- | --- |
-| **AskMyPdf** | AI document assistant | Java, Spring Boot, LangChain4j, Gemini AI |
-| **Skillmate AI** | Career development platform | Java, Spring Boot, PostgreSQL, Gemini AI |
-| **Planify** | Project and team management | Spring Boot, Spring Security, PostgreSQL |
-| **Panasonic E-Commerce Platform** | E-commerce and order-management backend | Microservices, Kafka, Redis, AWS, Docker |
-| **Nirvana Studios Website** | Responsive frontend product | React, JavaScript, HTML, CSS |
-| **Chess Engine** | Algorithms and game logic | C |
-
-Browse the complete catalog in [`src/data/WorkData.js`](./src/data/WorkData.js). Public repository links are shown on the project cards when available.
-
-## Tech stack
-
-**Frontend:** React 18 · React Router · Styled Components · Framer Motion<br>
-**Backend:** Java · Spring Boot · Spring Security · REST APIs · Microservices<br>
-**Data:** PostgreSQL · MySQL · MongoDB · Redis · Apache Kafka<br>
-**Cloud & quality:** AWS · Docker · Jenkins · JUnit · Mockito · Swagger/OpenAPI<br>
-**AI:** Gemini AI · LangChain4j · PDF parsing · Semantic retrieval
-
-## Run locally
-
-```bash
-git clone https://github.com/Deepakdekisugi/Portfolio_react.git
-cd Portfolio_react
-npm install
+```sh
+npm ci
 npm start
 ```
 
-Open [localhost:3000](http://localhost:3000).
+Open [localhost on port 3000](http://localhost:3000). The React 18 application runs on Vite. Fonts and illustrations are served locally.
 
-## Scripts
+## Build and test
 
-| Command | Purpose |
-| --- | --- |
-| `npm start` | Start the development server |
-| `npm run build` | Create the production build |
-| `npm test` | Run the test runner |
-
-## Project structure
-
-```text
-src/
-├── components/       # Home, About, Skills, and Projects pages
-├── data/WorkData.js  # Project catalog
-├── subComponents/    # Navigation and visual effects
-├── assets/           # Images and illustrations
-└── App.js            # Routes and transitions
-```
-
-## Deployment
-
-```bash
+```sh
 npm run build
+npx playwright install chromium firefox webkit
+npm test
 ```
 
-Deploy the generated `build/` directory. Since the app uses client-side routes, configure the host to rewrite unknown paths to `index.html`.
+The Playwright suite starts a local preview of the production build. It covers desktop Chromium, mobile WebKit and tablet Firefox, including keyboard navigation, the project reader, filters, contact controls, downloadable résumé and responsive layout.
 
-## License
+Use `npm run preview` to browse the built site. Deploy the contents of `build/` on a static host. The supplied Vercel configuration serves `/work`, `/about`, `/achievements` and `/skills` through the app. Configure equivalent rewrites to `index.html` on other hosts if you use those paths.
 
-No license file is currently included. All rights reserved by the repository owner.
+## Editing
+
+- [Project data](src/data/projects.js) contains titles, stories, technology lists, source links and live demos. An image adds a project to the featured gallery.
+- [Intro and navigation](src/App.jsx) include the heading, local clock and technologies.
+- [Experience and skills](src/components/Profile.jsx) contain the timeline, education and skill groups.
+- [Achievements](src/components/Achievements.jsx) contains the results and practical notes for each certification topic. Each win opens a commemorative ticket. Visitors can swipe or use the left and right arrows to browse. Up and down arrows switch certification notes.
+- [Contact](src/components/Contact.jsx) contains social links, email and the download control. Keep the fallback contact and structured data in [index.html](index.html) in sync.
+- [Styling](src/index.css) contains the color palette, typography, layout and reduced motion behavior.
+- [Public assets](public/) include the downloadable résumé, favicon, social preview and [illustrations](ARTWORK.md).
+
+No contact form server or API keys are needed.
